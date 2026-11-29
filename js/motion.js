@@ -149,19 +149,6 @@
   }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
   document.querySelectorAll("[data-reveal]").forEach(function (el) { io.observe(el); });
 
-  // SinOS progress bar: fills when seen, then gets "stuck"
-  var prog = document.querySelector(".progress");
-  if (prog) {
-    var pio = new IntersectionObserver(function (es) {
-      if (es[0].isIntersecting) { prog.classList.add("is-in"); pio.disconnect(); }
-    }, { threshold: 0.6 });
-    pio.observe(prog);
-    // its "stuck" wobble animates width (costs layout every frame), so only run it while on screen
-    new IntersectionObserver(function (es) {
-      prog.classList.toggle("is-live", es[0].isIntersecting);
-    }).observe(prog);
-  }
-
   // ---------- 3. tickers that react to scrolling ----------
   var tracks = Array.prototype.slice.call(document.querySelectorAll(".ticker-track")).map(function (t) {
     t.style.animation = "none";

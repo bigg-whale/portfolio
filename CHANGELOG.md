@@ -2,21 +2,18 @@
 
 Format: Keep a Changelog. This project is not versioned; entries are dated.
 
-## [Unreleased] - 2026-11-17
+## [Unreleased] - 2026-11-29
 
 ### Added
-- `projects/sinos.html`: SinOS project detail page (title, screenshots, what was built, shell commands, boot-chain breakdown, play call-to-action), styled by new `css/project.css`. No scripts; same CSP as the homepage.
-- `projects/index.html`: "All projects" page listing every entry in `window.PROJECTS` as a grid card (`#projects[data-mode="all"][data-root="../"]`).
-- SinOS is back in `js/projects.js` as a project, with new field `page` ("View project →" button and linked title, same tab).
+- `projects/index.html`: "All projects" page listing every entry in `window.PROJECTS` as a grid card (`#projects[data-mode="all"][data-root="../"]`), styled by `css/project.css`.
+- `js/projects.js`: optional field `page` (a project's own static detail page; adds a "View project →" button and links the title, same tab) and link key `links.play` ("Play in browser ↗" label in `render.js`) for projects hosted on this site. Neither is used by the current project list.
 - `render.js`: homepage mode shows the first `featured` project large, then at most `HOME_EXTRA` (2) more cards, then an "All projects (N) →" button; a lone extra card gets the wide `.project-grid-solo` layout. `data-root` prefixes local paths for pages in subfolders.
-- `links.play` link key ("Play in browser ↗" label in `render.js`) for projects that run on this site. Not used yet: the SinOS project card is deliberately left out of `js/projects.js` (owner will add it separately); screenshots `assets/img/sinos-1..2.png` are in place for it.
-- `sinos/`: play page that boots SinOS in the browser with the v86 emulator (v86 0.5.473, vendored in `sinos/v86/`), a 1 MiB boot disk and a lazily fetched 16 MiB FAT16 data disk. Own CSP (see `docs/SECURITY.md`, `docs/adr/0002-sinos-in-browser-via-v86.md`).
-- `.progress-done` style: finished progress bar, full, without the "stuck" wobble.
-- `docs/adr/0002-sinos-in-browser-via-v86.md`; play page sections in the docs.
 
 ### Changed
-- Homepage: section 01 is now "The work" (nav "Work", hero button "See the work"); SinOS also appears in section 01, while its "Just shipped" card in "In the oven" stays (now with a "View project →" link, `.cook-more`); the stat reads 1 operating system that boots; patch notes, profile card and About text no longer say it is unfinished.
-- Patch note for SinOS reads "It boots. It has snake. Go touch it." (was "Please do boot.").
+- Homepage: section 01 is now "The work" (nav "Work", hero button "See the work"); the title follows the project count.
+
+### Removed
+- 2026-11-29: SinOS was removed from the portfolio: the play page `sinos/` (including the vendored v86 emulator and the boot and data disk images), the detail page `projects/sinos.html`, the screenshots `assets/img/sinos-1..2.png`, `docs/adr/0002-sinos-in-browser-via-v86.md`, the `js/projects.js` entry, and the homepage "Just shipped" card, progress bar (code in `motion.js`, styles in `style.css`), stats, patch note and About text. The relaxed play-page CSP and the v86 dependency notes were removed from the docs. The site has no vendored third-party code again.
 
 ## [Unreleased] - 2026-11-16
 
@@ -35,7 +32,6 @@ Format: Keep a Changelog. This project is not versioned; entries are dated.
 ### Performance
 - Scroll handler no longer measures layout or restyles the hero on every scroll event; the scroll value is written once per frame, straight onto the six floating shapes (`--sy` registered as non-inherited).
 - Tickers and shapes keep their own compositor layers (`will-change`).
-- The SinOS progress-bar wobble (a `width` animation) pauses while off screen.
 - Measured in Chromium at 6x CPU throttle, 90 wheel steps over hero + first belt: frames over 20 ms fell from about 73 to about 26. Not measured on real devices, Firefox or Safari.
 
 - Star and plus shapes: the stacked `drop-shadow` filters (re-run by the GPU every frame while the shapes bob) are replaced by a plain clipped shape in `::before`. Compositor draw time while idle on the hero fell from about 1.3 ms to about 0.26 ms per frame in Chromium on the dev machine. Visible difference: the shadow corners are slightly crisper at 6x zoom; depths were fitted by pixel-diff.
