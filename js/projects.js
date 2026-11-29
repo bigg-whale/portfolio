@@ -53,23 +53,5 @@ window.PROJECTS = [
       github: ""  // not public yet: add the repo URL here when it is
     },
     featured: true
-  },
-  {
-    num: "02 / FROM SCRATCH",
-    title: "SinOS",
-    hook: "I wrote an operating system. It boots. For real. It has snake.",
-    blurb: "A 32-bit x86 OS written from zero in C and NASM assembly: own bootloader, multitasking, user programs, a FAT16 disk and a shell. No Linux underneath.",
-    images: [
-      "assets/img/sinos-1.png", // Sin Snake running in VGA mode 13h
-      "assets/img/sinos-2.png"  // the SinOS shell after quitting the game
-    ],
-    video: "",
-    bullets: [],
-    tags: ["C", "x86 Assembly", "OS Dev"],
-    page: "projects/sinos.html",
-    links: {
-      play: "sinos/",
-      github: "" // source repo is private for now
-    }
   }
 ];
