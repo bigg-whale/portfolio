@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  // Link keys with a nice label. "play" = a page on this site that runs the project in the browser (relative path, e.g. "mygame/").
+  // Link keys with a nice label. "play" = a page on this site that runs the project in the browser (relative path, e.g. "sinos/").
   var LINK_LABELS = { play: "Play in browser ↗", itch: "Play on itch.io ↗", github: "Source on GitHub ↗" };
 
   // How many non-featured projects the homepage shows before "All projects" takes over.
