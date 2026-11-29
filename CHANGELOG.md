@@ -13,7 +13,7 @@ Format: Keep a Changelog. This project is not versioned; entries are dated.
 - Homepage: section 01 is now "The work" (nav "Work", hero button "See the work"); the title follows the project count.
 
 ### Removed
-- 2026-11-29: SinOS was removed from the portfolio: the play page `sinos/` (including the vendored v86 emulator and the boot and data disk images), the detail page `projects/sinos.html`, the screenshots `assets/img/sinos-1..2.png`, `docs/adr/0002-sinos-in-browser-via-v86.md`, the `js/projects.js` entry, and the homepage "Just shipped" card, progress bar (code in `motion.js`, styles in `style.css`), stats, patch note and About text. The relaxed play-page CSP and the v86 dependency notes were removed from the docs. The site has no vendored third-party code again.
+- 2026-11-29: SinOS was removed from the portfolio: the play page `sinos/` (including the vendored v86 emulator and the boot and data disk images), the detail page `projects/sinos.html`, the screenshots `assets/img/sinos-1..2.png`, `docs/adr/0002-sinos-in-browser-via-v86.md`, the `js/projects.js` entry, and the homepage "Just shipped" card and its progress bar (code in `motion.js`, styles in `style.css`). The About section (stats, "Built" line), patch notes and ticker still mention SinOS. The relaxed play-page CSP and the v86 dependency notes were removed from the docs. The site has no vendored third-party code again.
 
 ## [Unreleased] - 2026-11-16
 
