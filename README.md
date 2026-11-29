@@ -1,5 +1,7 @@
 # SIN // INDIE DEV + CYBER
 
+**Live site: https://bigg-whale.github.io/portfolio/**
+
 My one-page portfolio. Plain HTML, CSS and JavaScript: no build step, no npm, no frameworks. Hosted on GitHub Pages.
 
 ## Files
@@ -16,7 +18,9 @@ assets/audio/      the song in the corner player
 assets/video/      gameplay clips (later)
 ```
 
-## Run it locally
+## Preview changes on your own computer
+
+You only need this when editing the site, to check changes before pushing them. Visitors use the live link above.
 
 Open `index.html` in a browser, or serve the folder:
 

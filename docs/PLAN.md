@@ -2,8 +2,6 @@
 
 - plan_revision: 1
 - last_verified: 2dbda4a + working tree / 2026-11-16
-- planner_model_requested: Opus older than 5.5 (standing rule 3); none selectable, `opus` alias used
-- planner_model_actual: claude-opus-5-5 (self-reported by the planner agent)
 - trivial_exemption: NOT APPLICABLE (public deployed site, more than 2 files, personal data on the page)
 
 ## 1. Classification
@@ -51,13 +49,13 @@ Every push to `main` is a production deploy. Pages cannot set response headers, 
 
 ## 5. Tasks as executed
 
-| Task | Agent | Model |
-|---|---|---|
-| Planner | subagent | claude-opus-5-5 |
-| Inventory, scans, implementation, browser verification, docs | main session | claude-fable-5-2 |
-| Independent review of the diff (correctness + security) | subagent, read-only | opus alias |
+| Task | Performed by |
+|---|---|
+| Planning | planning pass |
+| Inventory, scans, implementation, browser verification, docs | implementer |
+| Independent review of the diff (correctness + security) | separate read-only reviewer |
 
-Deviation from the planner's task table: implementation and docs were done in the main session instead of separate Sonnet/Haiku agents, because the whole code base (about 1,500 lines) was already in context. The implementer was not the sole approver.
+Deviation from the planner's task table: implementation and docs were done in the main session instead of separate agents, because the whole code base (about 1,500 lines) was already in context. The implementer was not the sole approver.
 
 ## 6. Human approval points (open)
 
